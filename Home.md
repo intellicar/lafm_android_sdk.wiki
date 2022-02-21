@@ -37,7 +37,15 @@
 	"msg": "Got the token"
 }
 ```
-<img width="622" alt="Screenshot 2022-02-17 at 4 07 14 PM" src="https://user-images.githubusercontent.com/7425577/154458664-ee3c855a-cede-4c23-ba67-d74a1f0275b6.png">
+**Modules**
+Modules Name      | Module Code | 
+---               | ---         | 
+GPS               | 1           |
+GSM               | 2           |
+Accelerometer     | 3           |
+DeviceIO          | 5           |
+Device Info       | 6           |
+CAN               | 12          |
 
 ### phonePrivateKey & phone_publickey
 
@@ -90,10 +98,10 @@ import LAFM
 LAFMDevice.shared.setToken(Token: JSON, phonePrivatKey: Curve25519.KeyAgreement.PrivateKey)
 ```
 
--   The token is obtained from gettoken API
+-   The token is obtained from get token API
 -   The parameter passed is in JSON format
--   phonePrivatKey is Curve25519 Private key (Mensioned above)
--  Passing the full JSON you receive from gettoken API's data object
+-   phonePrivatKey is Curve25519 Private key (Mentioned above)
+-  Passing the full JSON you receive from get token API's data object
 
 > **Example**  token
 
@@ -116,7 +124,19 @@ LAFMDevice.shared.callbackHandler = { json in
 -   Any operation performed or any updates from the device will be received from this callback
 -   Data received will be in JSON format
 
-<img width="664" alt="Screenshot 2022-02-17 at 4 19 33 PM" src="https://user-images.githubusercontent.com/7425577/154461842-6aa3d624-490e-4344-a527-2e00e9d34ef0.png">
+**Types of Message**
+Type of messages           | Description                                                | 
+---                        | ---                                                        |  
+gps                        | GPS information                                            |
+gsm                        | GSM information                                            |
+can                        | CAN information                                            |
+acc                        | accelerometer information                                  |
+device_io                  | Device I/O Information                                     |
+device_info                | Device Information |
+timestamp                  | Create a connection between mobile app and device (Optional -  no need to call, when an action is 
+**Status**                 |                                                            |
+connection_status          | Current Bluetooth connection status                        |
+phone_bluetooth_status     |Mobile Bluetooth state code ( Default CoreBluetooth states) |
 
 
 > **Example** callback response format for connection_status
@@ -130,8 +150,20 @@ LAFMDevice.shared.callbackHandler = { json in
 	}
 }
 ```
+**Connection Status**
 
-<img width="663" alt="Screenshot 2022-02-17 at 4 23 54 PM" src="https://user-images.githubusercontent.com/7425577/154463359-cddda576-30c1-4864-b9c2-75cd30acfb5c.png">
+Connection Status               | Description                                                | 
+---                             | ---                                                        |  
+scanning                        | Scanning for device                                        |
+scanningStoped                  | Scanning stoped                                            |
+found                           | Device found when scanning                                 |
+notFound                        |Device not found after scanning                             |
+connecting                      | Starting connection process for the device found           |
+failledToConnect                | Unable to establish a connection with device               | 
+connected                       | Connection with device successfully                        |
+disConnected                    | Connection closed                                          |
+authorized                      | Valid connection to the device (Valid token)                   |
+unAuthorized                    | InValide connection to device (InValid token)              |
 
 > **Example** callback response format for phone_bluetooth_status
 
@@ -146,9 +178,31 @@ Here default CoreBluetooth status is used (refer CBManagerState in CBManager for
 ```
 
 
-<img width="648" alt="Screenshot 2022-02-17 at 4 25 30 PM" src="https://user-images.githubusercontent.com/7425577/154464291-e4d9f407-4e54-401c-86c9-8df976945d3c.png">
+CBManagerState                  | Description     | 
+---                             | ---             |  
+unknown                         | 0               |
+resetting                       | 1               |
+unsupported                     | 2               |
+unauthorized                    | 3               |
+poweredOff                      | 4               |
+poweredOn                       | 5               | 
 
-<img width="648" alt="Screenshot 2022-02-17 at 4 25 43 PM" src="https://user-images.githubusercontent.com/7425577/154464683-27d572db-9c77-4ab3-bd88-db2431c92bd0.png">
+
+**Error Codes**
+CBManagerState                  | Description                                                | 
+---                             | ---                                                        |  
+-1                              | token not found                                            |
+-2                              | device_name not found                                      |
+-3                              | phonePrivatKey not found                                   |
+-4                              | scan stopped due to timeout                                |
+-5                              | connection time exceeded                                   |
+-6                              | Phone Bluetooth not in powered on state                    | 
+1                               | Internal Error (Public key not available)                  |
+2                               | Token public key not matching with device public key       |
+4                               | Internal Error Encryption key not generated                |
+8                               | Validity out of range, Premature/Expired validity          |
+16                              | Token signature not valid                                  |
+32                              | Expired Token received                                     | 
 
 
 ## 3. Sending Commands
@@ -166,5 +220,15 @@ LAFMDevice.shared.exec(command: json)
 ```
 
 
-<img width="654" alt="Screenshot 2022-02-17 at 4 29 04 PM" src="https://user-images.githubusercontent.com/7425577/154466166-960459ae-db4d-401d-be62-8e5af2d0037c.png">
+Actions           | Description                     | 
+---               | ---                             | 
+get_gps           | To get GPS data                 |
+get_gsm           | To get GSM data                 |
+get_can           | To get CAN data                 |
+get_acc           | To get accelerometer data       |
+get_device_io     | To get device I/O               |
+get_device_info   | To get device details           |
+connect           | Create a connection between mobile app and device (Optional -  no need to call, when an action is performed connection check is automatically done)             |
+disconnect        | To end an existing connection   |
+
 
