@@ -94,12 +94,12 @@ fun generateX25519KeyPair(): AsymmetricCipherKeyPair? {
     
 > **Note**:-  Add 2 dependencies to app level build.gradle given below
 
-```
+```gradle
 implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.5.0'
 implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.5.0"
 ```
 > **Initialise SDK**
-```
+```kotlin
 var lafm = LAFM.getInstance(this)
 lafm.setToken(<TOKEN>: JSONObject, phonePrivateKey: ByteArray)
 ```
