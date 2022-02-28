@@ -51,7 +51,7 @@ CAN               | 12          |
 
 Add Bouncy Castle dependency to your project
 
-```java
+```gradle
 implementation group: 'org.bouncycastle', name: 'bcprov-jdk15on', version: '1.69'
 ```
 
@@ -70,10 +70,8 @@ class SampleActivity: AppCompatActivity() {
    super.onCreate(savedInstanceState)
 
    var keyPairX25519 = generateX25519KeyPair()
-   var privateKeyX25519: ByteArray = (keyPairX25519?.private as  
-                                 X25519PrivateKeyParameters).encoded
-   var publicKeyX25519: ByteArray = (keyPairX25519?.public as 
-                                 X25519PublicKeyParameters).encoded
+   var privateKeyX25519: ByteArray = (keyPairX25519?.private as X25519PrivateKeyParameters).encoded
+   var publicKeyX25519: ByteArray = (keyPairX25519?.public as X25519PublicKeyParameters).encoded
 }
 
 fun generateX25519KeyPair(): AsymmetricCipherKeyPair? {
