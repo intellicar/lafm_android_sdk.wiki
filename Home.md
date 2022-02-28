@@ -211,9 +211,10 @@ CBManagerState                  | Description                                   
 
 
 ## 3. Sending Commands
-```
-let json = LAFM.JSON([ "action":<ACTION>])
-LAFMDevice.shared.exec(command: json)
+```kotlin
+var command = JSONObject()
+command.accumulate("action","get_gps")
+lafm.exec(command)
 ```
 
 > **Example** parameter format
