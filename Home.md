@@ -49,41 +49,45 @@ CAN               | 12          |
 
 ### phonePrivateKey & phone_publickey
 
-```
-import CryptoKit
+Add Bouncy Castle dependency to your project
 
-let  phonePrivatKey = Curve25519.KeyAgreement.PrivateKey()
-lazy  var  phonePublicKey = phonePrivatKey.publicKey
-
-func phonePublicKeyHexString(phonePublicKey:Curve25519.KeyAgreement.PublicKey) -> String{
-	return phonePublicKey.rawRepresentation.bytes.bytesToHex(spacing: "")
-}
+```java
+implementation group: 'org.bouncycastle', name: 'bcprov-jdk15on', version: '1.69'
 ```
 
-### Extension
-```
-extension  Data {
-	var  bytes: [UInt8] {
-		return [UInt8](self)
-		}
+### And for generating keys follow below example
+
+```kotlin
+class SampleActivity: AppCompatActivity() {
+
+   companion object{
+       init {
+           Security.addProvider(BouncyCastleProvider())
+       }
+   }
+
+   override fun onCreate(savedInstanceState: Bundle?) {
+   super.onCreate(savedInstanceState)
+
+   var keyPairX25519 = generateX25519KeyPair()
+   var privateKeyX25519: ByteArray = (keyPairX25519?.private as  
+                                 X25519PrivateKeyParameters).encoded
+   var publicKeyX25519: ByteArray = (keyPairX25519?.public as 
+                                 X25519PublicKeyParameters).encoded
 }
 
-extension  Array  where Element == UInt8 {
-
-	public  func  bytesToHex(spacing: String) -> String {
-		var hexString: String = ""
-		var count = self.count
-		for byte in  self{
-			hexString.append(String(format:"%02X", byte))
-			count = count - 1
-			if count > 0{
-				hexString.append(spacing)
-			}
-		}
-		return hexString
-	}
-	
+fun generateX25519KeyPair(): AsymmetricCipherKeyPair? {
+   try {
+       val secureRandom = SecureRandom()
+       val keyPairGenerator = X25519KeyPairGenerator()
+       keyPairGenerator.init(X25519KeyGenerationParameters(secureRandom))
+       return keyPairGenerator.generateKeyPair()
+   } catch (e: Exception) {
+       Log.e(TAG, "Exception while generating keypair", e)
+   }
+   return null
 }
+
 ```
 
 
