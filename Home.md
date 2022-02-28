@@ -146,7 +146,7 @@ phone_bluetooth_status     |Mobile Bluetooth state code ( Default CoreBluetooth 
 
 > **Example** callback response format for connection_status
 
-```
+```json
 {
 "msgtype" : "connection_status",
 "data" : {
@@ -173,7 +173,7 @@ unAuthorized                    | InValide connection to device (InValid token) 
 > **Example** callback response format for phone_bluetooth_status
 
 Here default CoreBluetooth status is used (refer CBManagerState in CBManager for iOS)
-```
+```json
 {
 "msgtype" : "phone_bluetooth_status",
 "data" : {
@@ -218,7 +218,7 @@ lafm.exec(command)
 ```
 
 > **Example** parameter format
-```
+```json
 {
 	"action": "get_can", // operation name
 	"data":null // extra data to if passed if needed (optional)
