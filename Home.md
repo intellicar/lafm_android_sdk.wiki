@@ -10,7 +10,7 @@
 
 > **Param**
 
-```
+```json
 {
 	"device_id":"3B0D2AE9F56B7A34",
 	"starttime":164458163800,
@@ -25,7 +25,7 @@
 > **Response**
 
   
-```
+```json
 {
 	"status": "SUCCESS",
 	"data": {
@@ -111,7 +111,7 @@ lafm.setToken(<TOKEN>: JSONObject, phonePrivateKey: ByteArray)
 
 > **Example**  token
 
-```
+```json
 {
 	"device_id": 1003,
 	"device_name": "3B0D2AE9F56B7A34",
