@@ -90,12 +90,16 @@ extension  Array  where Element == UInt8 {
 
 ## 2. SDK Initialization
     
-> **Note**:-  Add NSBluetoothAlwaysUsageDescription to info.plist
+> **Note**:-  Add 2 dependencies to app level build.gradle given below
 
 ```
-import LAFM
-
-LAFMDevice.shared.setToken(Token: JSON, phonePrivatKey: Curve25519.KeyAgreement.PrivateKey)
+implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.5.0'
+implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.5.0"
+```
+> **Initialise SDK**
+```
+var lafm = LAFM.getInstance(this)
+lafm.setToken(<TOKEN>: JSONObject, phonePrivateKey: ByteArray)
 ```
 
 -   The token is obtained from get token API
