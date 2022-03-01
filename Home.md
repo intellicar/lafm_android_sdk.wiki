@@ -141,7 +141,7 @@ device_info                | Device Information |
 timestamp                  | Create a connection between mobile app and device (Optional -  no need to call, when an action is 
 **Status**                 |                                                            |
 connection_status          | Current Bluetooth connection status                        |
-phone_bluetooth_status     |Mobile Bluetooth state code ( Default CoreBluetooth states) |
+<!--- phone_bluetooth_status     |Mobile Bluetooth state code ( Default CoreBluetooth states) | --->
 
 
 > **Example** callback response format for connection_status
