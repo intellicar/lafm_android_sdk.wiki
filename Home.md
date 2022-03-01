@@ -179,7 +179,6 @@ CBManagerState                  | Description                                   
 -3                              | phonePrivatKey not found                                   |
 -4                              | scan stopped due to timeout                                |
 -5                              | connection time exceeded                                   |
--6                              | Phone Bluetooth not in powered on state                    | 
 1                               | Internal Error (Public key not available)                  |
 2                               | Token public key not matching with device public key       |
 4                               | Internal Error Encryption key not generated                |
