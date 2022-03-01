@@ -170,28 +170,6 @@ disConnected                    | Connection closed                             
 authorized                      | Valid connection to the device (Valid token)                   |
 unAuthorized                    | InValide connection to device (InValid token)              |
 
-> **Example** callback response format for phone_bluetooth_status
-
-Here default CoreBluetooth status is used (refer CBManagerState in CBManager for iOS)
-```json
-{
-"msgtype" : "phone_bluetooth_status",
-"data" : {
-	"state" : 4
-	}
-}
-```
-
-
-CBManagerState                  | Description     | 
----                             | ---             |  
-unknown                         | 0               |
-resetting                       | 1               |
-unsupported                     | 2               |
-unauthorized                    | 3               |
-poweredOff                      | 4               |
-poweredOn                       | 5               | 
-
 
 **Error Codes**
 CBManagerState                  | Description                                                | 
