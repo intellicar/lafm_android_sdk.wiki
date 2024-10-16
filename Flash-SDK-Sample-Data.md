@@ -351,7 +351,7 @@
 
 ```
 
-* > **When Comand Executed by device**  
+* > **When Command Executed by Device is Success**  
 ```kotlin
 
 {
