@@ -1,5 +1,6 @@
 
 ## GPS 
+
 ```
 {
   "msgtype": "gps",
@@ -121,8 +122,8 @@
 
 ```
 
-
 ## GSM
+
 ```
 {
   "msgtype": "gsm",
@@ -297,6 +298,7 @@
 
 ```
 ## Device info
+
 ```
 {
   "msgtype": "device_info",
@@ -332,8 +334,62 @@
 
 ```
 
+## Mosfet Control
+* > **When Command Received by Device**  
+```kotlin
+
+{
+  "msgtype": "mosfet_control_cmd",
+  "data": {
+    "cmd_type": "allowchg",
+    "status": "CMD_RECEIVED",
+    "message": "Command Received by Device"
+  },
+  "err": null,
+  "msg": "Received data successfully"
+}
+
+```
+
+* > **When Comand Executed by device**  
+```kotlin
+
+{
+  "msgtype": "mosfet_control_cmd",
+  "data": {
+    "cmd_type": "allowchg",
+    "status": "CMD_SUCCESS",
+    "message": "Command Executed by Device is Success"
+  },
+  "err": null,
+  "msg": "Received data successfully"
+}
+
+```
+
+* > **When Comand Executed by device is Failed**  
+```kotlin
+
+{
+  "msgtype": "mosfet_control_cmd",
+  "data": {
+    "cmd_type": "allowchg",
+    "status": "CMD_FAILED",
+    "message": "Command Executed by Device is Failed"
+  },
+  "err": null,
+  "msg": "Received data successfully"
+}
+
+
+```
+
+
+
+
 
 ## Error Body (General)
+
 ```
 if any error occurred
 
