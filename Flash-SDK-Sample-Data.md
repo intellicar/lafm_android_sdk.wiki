@@ -333,4 +333,21 @@
 ```
 
 
+## Error Body (General)
+```
+if any error occurred
+
+{
+  "msgtype": "MsgType",
+  "data": null,
+  "err": {
+    "key": "some key",
+    "info": "some info"
+  },
+  "msg": "some message"
+}
+
+```
+
+
 
