@@ -122,7 +122,7 @@
 
 ```
 
-## GSM
+## GSM 4G
 
 ```
 {
@@ -270,6 +270,140 @@
 }
 
 ```
+
+## GSM 2G
+
+```
+{
+  "msgtype": "gsm",
+  "data": {
+    "qeng_0": {
+      "bcch": 80,
+      "bsic": 12,
+      "c1_value": 129,
+      "c2_value": 129,
+      "cellid": 7451,
+      "dbM": -67,
+      "hsn": 0,
+      "lac": 25077,
+      "maio": 0,
+      "mcc": 404,
+      "mnc": 45,
+      "rla": 10,
+      "rxq_full": 0,
+      "rxq_sub": 0,
+      "ta": 0,
+      "tch": 0,
+      "ts": 0,
+      "txp": 5,
+      "size": 36
+    },
+    "qeng_1": [
+      {
+        "bcch": 75,
+        "bsic": 63,
+        "c1_value": 129,
+        "c2_value": 105,
+        "cellid": 12142,
+        "dbm": -67,
+        "lac": 25077,
+        "mcc": 404,
+        "mnc": 45,
+        "ncell": 1,
+        "size": 20
+      },
+      {
+        "bcch": 77,
+        "bsic": 6,
+        "c1_value": 119,
+        "c2_value": 95,
+        "cellid": 7453,
+        "dbm": -70,
+        "lac": 25077,
+        "mcc": 404,
+        "mnc": 45,
+        "ncell": 2,
+        "size": 20
+      },
+      {
+        "bcch": 74,
+        "bsic": 29,
+        "c1_value": 99,
+        "c2_value": 75,
+        "cellid": 7452,
+        "dbm": -75,
+        "lac": 25077,
+        "mcc": 404,
+        "mnc": 45,
+        "ncell": 3,
+        "size": 20
+      },
+      {
+        "bcch": 79,
+        "bsic": 32,
+        "c1_value": 96,
+        "c2_value": 72,
+        "cellid": 9983,
+        "dbm": -76,
+        "lac": 25077,
+        "mcc": 404,
+        "mnc": 45,
+        "ncell": 4,
+        "size": 20
+      },
+      {
+        "bcch": 82,
+        "bsic": 21,
+        "c1_value": 83,
+        "c2_value": 59,
+        "cellid": 18893,
+        "dbm": -79,
+        "lac": 25077,
+        "mcc": 404,
+        "mnc": 45,
+        "ncell": 5,
+        "size": 20
+      },
+      {
+        "bcch": 0,
+        "bsic": 0,
+        "c1_value": 0,
+        "c2_value": 0,
+        "cellid": 0,
+        "dbm": 0,
+        "lac": 0,
+        "mcc": 0,
+        "mnc": 0,
+        "ncell": 6,
+        "size": 20
+      }
+    ],
+    "qeng_2": {
+      "arfcn": [
+        80,
+        84,
+        87,
+        0,
+        0,
+        0
+      ],
+      "size": 12
+    },
+    "qeng_4": {
+      "ba_list": [
+        
+      ],
+      "nrecords": 0,
+      "size": 2
+    }
+  },
+  "err": "null",
+  "msg": "data received successfully"
+}
+
+```
+
+
 
 ## Acc
 
