@@ -441,6 +441,8 @@ Reference:
 ```
 ## Device info
 
+All the fields are self explanatory
+
 ```
 {
   "msgtype": "device_info",
