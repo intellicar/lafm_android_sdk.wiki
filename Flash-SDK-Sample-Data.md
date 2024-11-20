@@ -126,6 +126,8 @@ Reference:
 ```
 
 ## GSM 4G
+Reference:
+1. https://auroraevernet.ru/upload/iblock/ff8/kzp3z8yl1ehg49va2owbe23qswlpu5kl.pdf
 
 ```
 {
@@ -275,6 +277,9 @@ Reference:
 ```
 
 ## GSM 2G
+
+Reference:
+1. https://auroraevernet.ru/upload/iblock/ff8/kzp3z8yl1ehg49va2owbe23qswlpu5kl.pdf
 
 ```
 {
