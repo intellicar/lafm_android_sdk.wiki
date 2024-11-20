@@ -1,6 +1,9 @@
 
 ## GPS 
 
+Reference:
+1. https://gpsd.gitlab.io/gpsd/NMEA.html#:~:text=An%20NMEA%20sentence%20consists%20of,formatted%20like%20NMEA%2C%20use%20'!'
+
 ```
 {
   "msgtype": "gps",
