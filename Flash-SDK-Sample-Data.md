@@ -624,6 +624,47 @@ All the fields are self explanatory
 }
 
 ```
+## Device IO Data
+
+
+
+```
+{
+  "msgtype": "device_io",
+  "data": {
+    "di_enabled": 1,
+    "di": 1,
+    "do_enabled": 6,
+    "do": 0,
+    "ai_enabled": 23,
+    "cnt_enabled": 0,
+    "ai": [
+      118572,
+      0,
+      117608,
+      41024
+    ],
+    "counter": [
+      
+    ],
+    "parsedData": {
+      "digital_input_0": "1",
+      "digital_output_0": "0",
+      "digital_output_1": "0",
+      "analog_input_0": "118572.0",
+      "analog_input_1": "0.0",
+      "input_voltage": "11.761",
+      "internal_battery": "4.102"
+    }
+  },
+  "err": "null",
+  "msg": "data received successfully"
+}
+
+```
+
+
+
 
 ## Mosfet Control
 * > **When Command Received by Device**  
